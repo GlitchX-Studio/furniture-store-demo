@@ -1,0 +1,105 @@
+/* =================================================================
+   THEME VARIABLES
+   Every colour on the site comes from these variables.
+   <html data-theme="light"> or <html data-theme="dark"> picks the set.
+   ================================================================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f8f4ed;
+  --color-bg-alt: #f1e8da;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbf7f1;
+  --color-primary: #6b4226;
+  --color-primary-hover: #573420;
+  --color-secondary: #c28b45;
+  --color-accent: #b07a35; /* gold / amber highlight */
+  --color-text: #2b211b;
+  --color-muted: #75685f;
+  --color-border: #e6dccd;
+  --color-on-primary: #ffffff;
+  --color-charcoal: #1f1915;
+  --color-success: #2f7a4a;
+  --color-error: #b3261e;
+  --logo-ink: #f6e3c3;
+
+  --hero-overlay: linear-gradient(
+    100deg,
+    rgba(248, 244, 237, 0.96) 0%,
+    rgba(248, 244, 237, 0.88) 45%,
+    rgba(248, 244, 237, 0.35) 100%
+  );
+  --header-bg: rgba(248, 244, 237, 0.86);
+  --footer-bg: #2b211b;
+  --footer-text: #e9ddcf;
+  --footer-muted: #bfae9d;
+
+  --shadow-sm: 0 2px 8px rgba(64, 40, 20, 0.06);
+  --shadow-md: 0 10px 30px rgba(64, 40, 20, 0.1);
+  --shadow-lg: 0 24px 60px rgba(64, 40, 20, 0.16);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #171310;
+  --color-bg-alt: #1d1814;
+  --color-surface: #241c17;
+  --color-surface-2: #2c231d;
+  --color-primary: #d19a5a;
+  --color-primary-hover: #e1ad70;
+  --color-secondary: #e1b878;
+  --color-accent: #e1b878;
+  --color-text: #f5eee7;
+  --color-muted: #c2b5aa;
+  --color-border: #3a2f27;
+  --color-on-primary: #1b140f;
+  --color-charcoal: #0f0c0a;
+  --color-success: #6fcf97;
+  --color-error: #ff8a80;
+  --logo-ink: #1b140f;
+
+  --hero-overlay: linear-gradient(
+    100deg,
+    rgba(23, 19, 16, 0.96) 0%,
+    rgba(23, 19, 16, 0.86) 45%,
+    rgba(23, 19, 16, 0.45) 100%
+  );
+  --header-bg: rgba(23, 19, 16, 0.86);
+  --footer-bg: #0f0c0a;
+  --footer-text: #e9ddcf;
+  --footer-muted: #a8998b;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+:root {
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type scale (scales smoothly from phones to TVs) */
+  --fs-sm: clamp(0.82rem, 0.8rem + 0.1vw, 0.9rem);
+  --fs-base: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --fs-lg: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  --fs-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+  --fs-2xl: clamp(1.8rem, 1.4rem + 1.8vw, 2.8rem);
+  --fs-3xl: clamp(2.2rem, 1.5rem + 3.6vw, 4.6rem);
+
+  /* Spacing & shape */
+  --space-section: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --container: 1240px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --header-h: 72px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --theme-transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}

@@ -1,0 +1,217 @@
+/* =================================================================
+   RESPONSIVE BREAKPOINTS (mobile-first)
+   small phones  < 380px
+   phones        380px +
+   tablets       640px +
+   laptops       1024px +
+   desktops      1280px +
+   large / TV    1600px +
+   ================================================================= */
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 379px) {
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-sub {
+    letter-spacing: 0.2em;
+  }
+
+  .nav-actions {
+    gap: 0.3rem;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .search-result img {
+    width: 52px;
+    height: 52px;
+  }
+
+}
+
+/* ---------- Phones (landscape) & up ---------- */
+@media (min-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quick-view {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Tablets & up ---------- */
+@media (min-width: 640px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .thumb {
+    width: 100px;
+    height: 76px;
+  }
+}
+
+@media (min-width: 768px) {
+  .map-wrap {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Tablets & laptops: with an odd number of categories, the last card fills its row */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .category-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Laptops & up ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 80px;
+  }
+
+  .nav-links {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .category-card,
+  .category-body {
+    min-height: 420px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .detail-gallery {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split.reverse > :first-child {
+    order: 2;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* quick-view button only appears on hover for mouse users */
+  .product-card .quick-view-btn {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .product-card:hover .quick-view-btn,
+  .product-card .quick-view-btn:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Large desktops ---------- */
+@media (min-width: 1280px) {
+  /* 5 categories: 3 on top, 2 wide cards below */
+  .category-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .category-grid > * {
+    grid-column: span 2;
+  }
+
+  .category-grid > :nth-child(4),
+  .category-grid > :nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .category-card,
+  .category-body {
+    min-height: 480px;
+  }
+}
+
+/* ---------- Big screens & TVs ---------- */
+@media (min-width: 1600px) {
+  :root {
+    --container: 1480px;
+  }
+
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --container: 1800px;
+  }
+
+  html {
+    font-size: 19px;
+  }
+}
+
+/* ---------- Touch devices: no hover-only UI ---------- */
+@media (hover: none) {
+  .product-card .quick-view-btn {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Mobile menu body lock (phones/tablets only) ---------- */
+@media (max-width: 1023px) {
+  body.no-scroll-mobile {
+    overflow: hidden;
+  }
+}

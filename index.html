@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="glitchX studio – premium beds, sofas, chairs and tables manufactured in-house in Lahore, Pakistan."
+    />
+    <meta name="theme-color" content="#6b4226" />
+    <title>glitchX studio | Crafting Comfort, Guaranteeing Quality</title>
+    <link rel="canonical" href="https://furniture-store-demo.vercel.app/" />
+
+    <!-- How the link looks when shared on WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://furniture-store-demo.vercel.app/" />
+    <meta property="og:title" content="glitchX studio" />
+    <meta property="og:description" content="Premium beds, sofas, chairs and tables made in our own Lahore workshop. Free delivery & fitting in Lahore." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=75&auto=format&fit=crop" />
+
+    <!-- Elegant typography: Playfair Display for headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Apply the theme BEFORE React loads, so the page never "flashes" the wrong colours.
+      Default is LIGHT; dark is used only if the visitor chose it with the toggle.
+      The CSP in vercel.json allows this script by its sha256 hash: if you change the script, update the hash there.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('fmfh-theme');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Shown until the products load (up to 4 s); React replaces it. -->
+    <div id="root"><p class="boot-loading">Loading…</p></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
