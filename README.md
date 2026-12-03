@@ -1,4 +1,20 @@
-# glitchX studio – Website
+# glitchX studio – Website (Demo)
+
+**Live website:** [fm-furniture-house.com](https://fm-furniture-house.com)
+
+This repository is a **demo copy** of a real furniture shop website I built for my family's business. Products, prices and contact details here are placeholders; the real site is at the link above.
+
+## About the project
+
+- **Shop front:** product catalogue, product pages, instant search, live price calculator, light/dark theme, and enquiries/orders via WhatsApp.
+- **Admin panel (`/admin`):** Supabase handles the database and login (with two-factor sign-in), plus product photo uploads and backup/restore.
+- **Tech:** React, Vite, React Router, Supabase.
+
+## How it was built
+
+I planned the features and design, tested every screen, and reported bugs. The code was written with an AI coding assistant (Claude Code) under my direction.
+
+---
 
 A fully responsive e-commerce showcase website for **glitchX studio**, Lahore.
 Built with **React + Vite** and **React Router**, with a light/dark theme, live price calculator, instant search and WhatsApp enquiries.
