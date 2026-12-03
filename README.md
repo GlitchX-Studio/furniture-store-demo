@@ -13,6 +13,8 @@ Products, prices, phone numbers and emails here are placeholders. The real busin
 
 ## Screenshots
 
+_Taken from the real live website, [fm-furniture-house.com](https://fm-furniture-house.com) (Fazal Mahmood Furniture House). The code in this repo is the same site with demo branding and placeholder data._
+
 | Home (desktop) | Category page |
 |---|---|
 | ![Home page](docs/screenshots/home.png) | ![Sofas category](docs/screenshots/category.png) |
