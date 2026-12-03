@@ -39,7 +39,7 @@ _Taken from the real live website, [fm-furniture-house.com](https://fm-furniture
 - Fully responsive: phones, tablets, laptops and large screens.
 
 **For the shop owner (Admin panel at `/admin`)**
-- Secure login with a password **plus a one-time code (two-factor authentication)**, with automatic logout after inactivity.
+- Secure login with a password **plus a one-time code (two-factor authentication)**, and the login expires 10 minutes after signing in (checked by the database too, so a stolen login stops working).
 - Add, edit and delete products and categories, and upload product photos.
 - Change prices and site settings without touching code.
 - **Backup**: download all data as a file, and restore it later.
@@ -68,6 +68,23 @@ The database tables and security rules are in the [`supabase/`](supabase) folder
 > **About the admin panel in this demo:** the login needs its own Supabase project. Graders can see the admin screens in the screenshots above;
 > to try it for real, create a free Supabase project, run the SQL files in `supabase/`, and copy `.env.example` to `.env.local` and fill in the project URL and anon key
 > (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). The public shop works without any of this.
+
+---
+
+## User flow
+
+**Owner (admin panel)**
+
+```
+/admin ─► enter password ─► enter 6-digit code from authenticator app ─► dashboard
+                                                                            │
+          ┌─────────────────────────────────────────────────────────────────┘
+          ▼
+   add / edit a product, upload photos ─► change shows on the website straight away
+
+   10 minutes after logging in, the owner is logged out automatically
+   (the database also rejects changes after 10 minutes, even with a stolen login).
+```
 
 ---
 
