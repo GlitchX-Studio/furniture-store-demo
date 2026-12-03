@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { startMotion } from './utils/motion';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -17,7 +18,9 @@ const Admin = lazy(() => import('./pages/Admin'));
 
 /** App shell: navbar, routed page content, footer and floating widgets. */
 export default function App() {
-  if (useLocation().pathname.startsWith('/admin')) return <Suspense><Admin /></Suspense>;
+  const isAdmin = useLocation().pathname.startsWith('/admin');
+  useEffect(() => (isAdmin ? undefined : startMotion()), [isAdmin]);
+  if (isAdmin) return <Suspense><Admin /></Suspense>;
   return (
     <>
       <ScrollToTop />

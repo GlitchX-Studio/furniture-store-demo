@@ -2935,6 +2935,24 @@ html.shield img { filter: blur(30px) !important; transition: none !important; }
 }
 @media (max-width: 700px) {
   .admin-bar-divider { display: none; }
+  /* Phones: one tidy row of 5 equal buttons, icon above a short label, instead of 3 wrapped rows */
+  .admin-bar .btn-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+    width: 100%;
+  }
+  .admin-bar .btn-row .btn {
+    flex-direction: column;
+    gap: 0.2rem;
+    min-height: 3.4rem;
+    padding: 0.4rem 0.15rem;
+    border-radius: 14px;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 /* Authenticator code: 6 boxes (CodeBoxes.jsx) */
@@ -2948,4 +2966,76 @@ html.shield img { filter: blur(30px) !important; transition: none !important; }
 .code-boxes input:focus ~ span.active {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* ---------- Motion (src/utils/motion.js adds .js-motion; off for reduced-motion users) ---------- */
+/* Scroll reveal: float up, one after another */
+html.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+html.js-motion .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 3D tilt with a soft gold light that follows the mouse */
+.product-card {
+  position: relative;
+}
+.js-motion .product-card,
+.js-motion .category-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: var(--theme-transition), transform 0.25s var(--ease), box-shadow 0.35s var(--ease);
+}
+.js-motion .product-card:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.js-motion .product-card::after,
+.js-motion .category-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 220, 160, 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.js-motion .product-card:hover::after,
+.js-motion .category-card:hover::after {
+  opacity: 1;
+}
+
+/* Hero: photo and gold shapes drift against the mouse; text rises line by line */
+.js-motion .hero-bg {
+  translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -18px);
+  transition: translate 0.6s var(--ease);
+}
+.js-motion .hero-shapes {
+  translate: calc(var(--mx, 0) * 40px) calc(var(--my, 0) * 40px);
+  transition: translate 0.8s var(--ease);
+}
+.js-motion .hero-content > * {
+  animation: rise 0.9s var(--ease) both;
+}
+.js-motion .hero-content > :nth-child(2) { animation-delay: 0.12s; }
+.js-motion .hero-content > :nth-child(3) { animation-delay: 0.24s; }
+.js-motion .hero-content > :nth-child(4) { animation-delay: 0.36s; }
+.js-motion .hero-content > :nth-child(5) { animation-delay: 0.48s; }
+.js-motion .hero-content > :nth-child(6) { animation-delay: 0.6s; }
+
+/* Gold shimmer passing over "STUDIO" */
+.js-motion .hero-title span {
+  background: linear-gradient(100deg, var(--color-primary) 40%, #f3d9a4 50%, var(--color-primary) 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s 1.2s var(--ease) infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  40%, to { background-position: 0 0; }
 }
