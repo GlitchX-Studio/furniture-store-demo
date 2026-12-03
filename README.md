@@ -1,29 +1,105 @@
-# glitchX studio – Website (Demo)
+# glitchX studio – Furniture Store Website (Demo)
 
-**Live website:** [fm-furniture-house.com](https://fm-furniture-house.com)
+| | |
+|---|---|
+| **Real website (live)** | [fm-furniture-house.com](https://fm-furniture-house.com) |
+| **This demo (live)** | [glitchx-studio.netlify.app](https://glitchx-studio.netlify.app) |
+| **Tech** | React 19 · Vite 7 · React Router 7 · Supabase (PostgreSQL + Auth + Storage) |
 
-This repository is a **demo copy** of a real furniture shop website I built for my family's business. Products, prices and contact details here are placeholders; the real site is at the link above.
-
-## About the project
-
-- **Shop front:** product catalogue, product pages, instant search, live price calculator, light/dark theme, and enquiries/orders via WhatsApp.
-- **Admin panel (`/admin`):** Supabase handles the database and login (with two-factor sign-in), plus product photo uploads and backup/restore.
-- **Tech:** React, Vite, React Router, Supabase.
-
-## How it was built
-
-I planned the features and design, tested every screen, and reported bugs. The code was written with an AI coding assistant (Claude Code) under my direction.
+This repository is a **demo copy** of a real e-commerce website I built for my family's furniture business in Lahore.
+Products, prices, phone numbers and emails here are placeholders. The real business runs on the link above.
 
 ---
 
-A fully responsive e-commerce showcase website for **glitchX studio**, Lahore.
-Built with **React + Vite** and **React Router**, with a light/dark theme, live price calculator, instant search and WhatsApp enquiries.
+## Screenshots
+
+| Home (desktop) | Category page |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Sofas category](docs/screenshots/category.png) |
+
+| Product page with live price calculator | Contact page |
+|---|---|
+| ![Product page](docs/screenshots/product.png) | ![Contact page](docs/screenshots/contact.png) |
+
+| Phone – home | Phone – product | Admin login |
+|---|---|---|
+| ![Home on phone](docs/screenshots/mobile-home.png) | ![Product on phone](docs/screenshots/mobile-product.png) | ![Admin login](docs/screenshots/admin.png) |
 
 ---
+
+## Features
+
+**For customers**
+- Product catalogue across 5 categories (beds, sofas, chairs, tables, dining tables), each with sub-type filters.
+- Product pages with photo gallery, full-screen viewer, colour choice and a **live price calculator** (bed add-ons, sofa seaters, 4/6-seater dining sets).
+- Instant search, Quick View pop-ups, light/dark theme.
+- Orders and enquiries go straight to **WhatsApp** with the chosen options pre-filled; contact form and call-back requests.
+- Fully responsive: phones, tablets, laptops and large screens.
+
+**For the shop owner (Admin panel at `/admin`)**
+- Secure login with a password **plus a one-time code (two-factor authentication)**, with automatic logout after inactivity.
+- Add, edit and delete products and categories, and upload product photos.
+- Change prices and site settings without touching code.
+- **Backup**: download all data as a file, and restore it later.
+
+**Security & performance**
+- Database protected with Supabase **Row Level Security**: visitors can only read, only the signed-in owner can change data.
+- **Content Security Policy** headers (`public/_headers`, `vercel.json`) to block injected scripts.
+- Admin panel code is loaded only when `/admin` is opened, so shoppers download less.
+- Images fall back to a placeholder if they fail to load; the site still works from local data if the database is unreachable.
+
+---
+
+## How it works
+
+```
+ Customer's browser ──► React app (Vite build, hosted on Netlify)
+                          │
+                          ├── reads products/categories ──► Supabase database (read-only for public)
+                          ├── "Order on WhatsApp" ────────► WhatsApp with order details pre-filled
+                          └── /admin (owner only) ─────────► Supabase Auth (password + 2FA)
+                                                            └─► edit products, photos (Storage), settings
+```
+
+The database tables and security rules are in the [`supabase/`](supabase) folder (`schema.sql` first, then the numbered files in order).
+
+> **About the admin panel in this demo:** the login needs its own Supabase project. Graders can see the admin screens in the screenshots above;
+> to try it for real, create a free Supabase project, run the SQL files in `supabase/`, and copy `.env.example` to `.env.local` and fill in the project URL and anon key
+> (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). The public shop works without any of this.
+
+---
+
+## Challenges I solved
+
+1. **Prices that depend on choices.** A bed's price changes with add-ons, a sofa's with how many seaters, a dining table with 4 or 6 chairs. I designed rules so the total updates live and the WhatsApp message lists exactly what was picked.
+2. **Phone layout bugs.** Product pages overflowed sideways on small phones; I tested on phone sizes and fixed the layout so nothing spills off-screen.
+3. **Keeping the admin safe.** A shop website is a target, so the admin needs two-factor login, auto-logout, database rules that block everyone except the owner, and a strict Content Security Policy.
+4. **Not losing the business's data.** I added a backup download and restore, so products and prices can be recovered if something goes wrong.
+5. **Easy for a non-technical owner.** All contact details live in one file, and products can be managed from the admin panel instead of editing code.
+
+---
+
+## My role and how it was built
+
+- **Me:** I gathered the requirements from the business, decided the features, pages and design, tested every screen on desktop and phone, found bugs and asked for fixes, set up Supabase and hosting, and made this demo version for sharing.
+- **AI assistance:** the code was written with an AI coding assistant (Claude Code) working under my direction. I reviewed and tested every change before accepting it.
+
+---
+
+## What I'd add next
+
+- Online payment (e.g. card / JazzCash / Easypaisa) instead of WhatsApp-only orders.
+- Customer accounts with order history and order tracking.
+- Automated tests for the price calculator and admin flows.
+- Urdu language option.
+
+---
+
+# Running the project
 
 ## 1. Install dependencies
 
-You need [Node.js](https://nodejs.org) 20 or newer installed. Then open this `VS` folder in VS Code and run this in the terminal:
+You need [Node.js](https://nodejs.org) 20 or newer installed. Then open this folder in VS Code and run this in the terminal:
 
 ```bash
 npm install
@@ -59,7 +135,7 @@ npm run preview
 ## 5. Project structure
 
 ```
-VS/
+furniture-store-demo/
 ├── index.html                 Page shell, fonts, theme pre-loader script
 ├── package.json               Dependencies and npm scripts
 ├── vite.config.js
