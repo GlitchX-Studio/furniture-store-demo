@@ -73,6 +73,20 @@ The database tables and security rules are in the [`supabase/`](supabase) folder
 
 ## User flow
 
+**Customer (shop)**
+
+```
+Home ─► pick a category (e.g. Sofas) ─► filter by type (e.g. Sofa come Bed)
+                                              │      (or use instant search from any page)
+          ┌───────────────────────────────────┘
+          ▼
+   open a product ─► choose colour, add-ons / seaters ─► total price updates live
+          │
+          ▼
+   "Enquire on WhatsApp" ─► WhatsApp opens with product, options and price already written
+                            (or: send a message / request a call back from the Contact page)
+```
+
 **Owner (admin panel)**
 
 ```
